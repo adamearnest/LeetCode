@@ -11,7 +11,7 @@ def hello():
 
 
 
-hello()
+# hello()
 
 
 
@@ -35,7 +35,44 @@ def fizzbuzz():
             print(number)
             number = number - 1
 
-fizzbuzz()
+# fizzbuzz()
 
 
+#Leet code problem to merge 2 lists
+#Leet codes definition of 2 linked lists 
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
 
+
+#
+class Solution:
+    #example of list 1 and list 2
+    list1 = [1,2,4]
+    list2 = [2,5,6]
+    def mergeTwoLists(self, list1, list2):
+        #create a dummy node to avoid edge cases of inseting into an empty list
+        dummy = ListNode()
+        # create a variable to compare the last entry to the next node in the list
+        tail = dummy
+
+        #Set up loops to compare lists
+        while list1 and list2:
+            #compare the first value form each list, if the value from the first list is greater than the second list 
+            if list1.val < list2.val:
+                #insert the value into the end spot of the list and iterate to the next value 
+                tail.next = list1
+                list1 = list1.next
+            else:
+                #else if the value in the second list is bigger then insert the value of the second list into the list and iterate to the next value 
+                tail.next = list2
+                list2 = list2.next
+            tail = tail.next
+        #handle the condition if one of the lists becomes empty insert the remainder of the other list into the new list 
+        if list1:
+            tail.next = list1
+        else:
+            tail.next = list2
+
+        return dummy.next 
